@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Password Protected Message</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 50px;
+    }
+    #login, #protected {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      max-width: 420px;
+    }
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #0056b3; }
+    .hint {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+    }
+    #protectedMessage {
+      font-size: 18px;
+      color: #222;
+      margin-top: 12px;
+    }
+    a.logout {
+      display: inline-block;
+      margin-top: 14px;
+      color: #007BFF;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    function checkPassword() {
+      const passwordInput = document.getElementById("password");
+      const password = passwordInput.value.trim().toLowerCase();
+      const validPasswords = ["seven"];
+
+      if (validPasswords.includes(password)) {
+        // show protected area
+        document.getElementById("protected").style.display = "block";
+        document.getElementById("login").style.display = "none";
+        passwordInput.value = "";
+      } else {
+        alert("❌ Wrong password!");
+      }
+    }
+
+    function logout() {
+      // hide protected area and show login again
+      document.getElementById("protected").style.display = "none";
+      document.getElementById("login").style.display = "block";
+      document.getElementById("password").value = "";
+    }
+
+    // allow Enter key to submit password
+    window.addEventListener("DOMContentLoaded", () => {
+      const pw = document.getElementById("password");
+      pw.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkPassword();
+      });
+    });
+  </script>
+</head>
+<body>
+  <div id="login">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="password" placeholder="Password" autocomplete="off" />
+    <br>
+    <button onclick="checkPassword()">Login</button>
+    <p class="hint">💡 Hint: No. of harry potter movies</p>
+  </div>
+
+  <div id="protected" style="display:none;">
+    <h1>🎉 Access Granted</h1>
+    <p id="protectedMessage">Welcome — you can go to block 28!</p>
+    <a class="logout" onclick="logout()">Log out</a>
+  </div>
+</body>
+</html>
